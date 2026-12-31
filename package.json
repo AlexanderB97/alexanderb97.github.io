@@ -10,6 +10,7 @@
     "check": "astro check"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.5",
     "tailwindcss": "^4.3.5"
