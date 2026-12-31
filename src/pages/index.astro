@@ -1,18 +1,20 @@
 ---
-import '../styles/global.css';
+import Base from '../layouts/Base.astro';
+import Presentacion from '../components/Presentacion.astro';
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>José Alexander Benítez</title>
-  </head>
-  <body class="bg-slate-50 text-slate-900">
-    <main class="mx-auto max-w-3xl px-6 py-24">
-      <h1 class="text-4xl font-bold">José Alexander Benítez</h1>
-      <p class="mt-4 text-lg text-slate-600">Portfolio en construcción.</p>
-    </main>
-  </body>
-</html>
+<Base
+  titulo="José Alexander Benítez, desarrollador full stack"
+  descripcion="Desarrollador full stack con foco en Laravel, de Formosa, Argentina. Busco trabajo remoto o en Formosa."
+>
+  <Presentacion />
+
+  <main>
+    <section id="proyecto" class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-20">
+      <h2 class="text-3xl font-bold tracking-tight sm:text-5xl">Proyecto</h2>
+      <p class="mt-4 max-w-prose text-lg leading-relaxed">
+        Portal institucional y campus virtual de la escuela N.E.P. y F.P. N.º 30, en Formosa.
+      </p>
+    </section>
+  </main>
+</Base>

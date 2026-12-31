@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import portalSedes from '../assets/portal-sedes.png';
+
+const datos = [
+  { campo: 'Ubicación', valor: 'Formosa, Argentina' },
+  { campo: 'Modalidad', valor: 'Remota o en Formosa' },
+  { campo: 'Busco', valor: 'Relación de dependencia, freelance o pasantía' },
+];
+---
+
+<header class="mx-auto grid max-w-6xl gap-x-14 gap-y-6 px-5 pt-8 pb-10 sm:px-8 sm:pt-14 lg:grid-cols-2 lg:gap-y-12">
+  <div>
+    <h1 class="text-[2.6rem] leading-none font-extrabold tracking-tight sm:text-7xl lg:text-[4rem]">
+      José Alexander Benítez
+    </h1>
+    <p class="mt-3 text-xl leading-snug font-semibold text-acento-claro sm:mt-5 sm:text-2xl">
+      Desarrollador full stack con foco en Laravel
+    </p>
+    <p class="mt-4 max-w-prose text-lg leading-snug text-suave sm:mt-6 sm:leading-relaxed">
+      Coordiné el equipo que puso en producción el portal y campus virtual de una escuela pública de Formosa.
+    </p>
+    <a
+      href="#proyecto"
+      class="mt-5 inline-block rounded-full bg-acento px-7 py-3 text-lg font-semibold text-white hover:bg-white hover:text-fondo sm:mt-8"
+    >
+      Ver el proyecto
+    </a>
+  </div>
+
+  <dl class="lg:col-span-2 lg:grid lg:grid-cols-[1fr_1fr_1.7fr] lg:gap-4">
+    {
+      datos.map(({ campo, valor }) => (
+        <div class="grid grid-cols-[6rem_1fr] gap-3 rounded-md px-4 py-2.5 odd:bg-panel lg:block lg:bg-panel lg:px-6 lg:py-4">
+          <dt class="text-suave">{campo}</dt>
+          <dd class="font-semibold lg:mt-1 lg:text-lg">{valor}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <figure class="self-center lg:col-start-2 lg:row-start-1">
+    <Image
+      src={portalSedes}
+      alt="Página de sedes del portal: un buscador por dirección y un mapa de Formosa con las sedes marcadas."
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 1024px) 520px, 100vw"
+      loading="eager"
+      class="w-full rounded-xl border-4 border-acento"
+    />
+    <figcaption class="mt-3 text-suave">
+      Mapa de sedes del portal, para encontrar la más cercana. Mapa:
+      <a class="underline hover:text-white" href="https://www.openstreetmap.org/copyright">© colaboradores de OpenStreetMap</a>
+    </figcaption>
+  </figure>
+</header>
