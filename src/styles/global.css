@@ -14,6 +14,10 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 4rem;
+  }
+
   :focus-visible {
     outline: 3px solid var(--color-acento-claro);
     outline-offset: 4px;

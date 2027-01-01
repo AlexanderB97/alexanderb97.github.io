@@ -1,20 +1,45 @@
 ---
 import Base from '../layouts/Base.astro';
 import Presentacion from '../components/Presentacion.astro';
+
+const secciones = [
+  {
+    id: 'proyecto',
+    titulo: 'Proyecto',
+    texto: 'Portal institucional y campus virtual de la escuela N.E.P. y F.P. N.º 30, en Formosa.',
+  },
+  {
+    id: 'tecnologias',
+    titulo: 'Tecnologías',
+    texto: 'Trabajo con Laravel, PHP, Livewire, MySQL, Tailwind CSS y GitHub Actions.',
+  },
+  {
+    id: 'formacion',
+    titulo: 'Formación',
+    texto: 'Tecnicatura Universitaria en Programación, Universidad Tecnológica Nacional. Cursada completa, 2026.',
+  },
+  {
+    id: 'contacto',
+    titulo: 'Contacto',
+    texto: 'Mi perfil y mi código están en github.com/AlexanderB97.',
+  },
+];
 ---
 
 <Base
   titulo="José Alexander Benítez, desarrollador full stack"
   descripcion="Desarrollador full stack con foco en Laravel, de Formosa, Argentina. Busco trabajo remoto o en Formosa."
 >
-  <Presentacion />
-
   <main>
-    <section id="proyecto" class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-20">
-      <h2 class="text-3xl font-bold tracking-tight sm:text-5xl">Proyecto</h2>
-      <p class="mt-4 max-w-prose text-lg leading-relaxed">
-        Portal institucional y campus virtual de la escuela N.E.P. y F.P. N.º 30, en Formosa.
-      </p>
-    </section>
+    <Presentacion />
+
+    {
+      secciones.map(({ id, titulo, texto }) => (
+        <section id={id} class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-20">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-5xl">{titulo}</h2>
+          <p class="mt-4 max-w-prose text-lg leading-relaxed text-suave">{texto}</p>
+        </section>
+      ))
+    }
   </main>
 </Base>
